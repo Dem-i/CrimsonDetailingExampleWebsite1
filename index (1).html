@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crimson Detail Co.</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto&display=swap" rel="stylesheet">
+<style>
+body { margin:0; font-family:'Roboto',sans-serif; background:linear-gradient(to bottom right,#0c0b1d,#1f1f1f); color:#fff; }
+.hero { min-height:80vh; background:linear-gradient(145deg,#57131f,#0b1a33); display:flex; align-items:center; justify-content:center; text-align:center; padding:1rem; }
+h1, h2 { font-family:'Playfair Display',serif; color:#ffd700; }
+h1 { font-size:3rem; margin:0; }
+.hero p { font-size:1.2rem; }
+.booking-section { background:#0b1a33; padding:3rem 1rem; text-align:center; }
+form input, form button { display:block; box-sizing:border-box; width:90%; max-width:400px; margin:1rem auto; padding:.75rem; font-size:1rem; border-radius:6px; }
+form input { background:#222; color:#fff; border:1px solid #555; color-scheme:dark; }
+form button { background:crimson; color:#fff; border:none; cursor:pointer; }
+form button:hover { background:#b80000; }
+footer { background:#000; text-align:center; padding:2rem 1rem; color:#ccc; }
+a { color:#ffd700; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div>
+    <h1>Crimson Detail Co.</h1>
+    <p>Strength. Precision. Legacy.<br>Built by Dad. Inspired by Rose.</p>
+  </div>
+</header>
+
+<section class="booking-section">
+  <h2>Book an Appointment</h2>
+  <p>This opens a text message with your details. Press send to request your time.</p>
+  <form id="booking">
+    <input name="name" placeholder="Your Name" aria-label="Your name" required>
+    <input type="email" name="email" placeholder="Your Email (optional)" aria-label="Your email">
+    <input type="tel" name="phone" placeholder="Your Phone Number (optional)" aria-label="Your phone number">
+    <input type="date" name="date" aria-label="Date" required>
+    <input type="time" name="time" aria-label="Time" required>
+    <input name="service" placeholder="Requested Service" aria-label="Requested service" required>
+    <button type="submit">Text my request</button>
+  </form>
+</section>
+
+<footer>
+  <p>Call/Text: <a href="tel:7627821121">(762) 782-1121</a></p>
+  <p>&copy; 2026 Crimson Detail Co.</p>
+</footer>
+
+<script>
+const form = document.getElementById('booking');
+const field = form.elements;
+
+field.date.addEventListener('change', function () {
+  const day = new Date(this.value + 'T00:00').getDay();
+  if (day === 0 || day === 6) {
+    alert('Bookings are not allowed on Saturdays and Sundays.');
+    this.value = '';
+  }
+});
+
+field.phone.addEventListener('input', function () {
+  const x = this.value.replace(/\D/g, '').match(/(\d{0,3})(\d{0,3})(\d{0,4})/);
+  this.value = !x[2] ? x[1] : '(' + x[1] + ') ' + x[2] + (x[3] ? '-' + x[3] : '');
+});
+
+form.addEventListener('submit', function (e) {
+  e.preventDefault();
+  if (!field.phone.value && !field.email.value) {
+    alert('Please provide at least a phone number or an email address.');
+    return;
+  }
+  const message = 'Booking request\nName: ' + field.name.value +
+    '\nService: ' + field.service.value +
+    '\nDate: ' + field.date.value + ' at ' + field.time.value +
+    '\nPhone: ' + field.phone.value +
+    '\nEmail: ' + field.email.value;
+  location.href = 'sms:+17627821121?&body=' + encodeURIComponent(message);
+});
+</script>
+</body>
+</html>
